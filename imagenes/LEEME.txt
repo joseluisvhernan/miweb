@@ -2,4 +2,5 @@ Aquí van dos imágenes sueltas:
   portada.jpg  -> imagen grande de la página de inicio
   foto.jpg     -> tu foto, en la sección "Sobre mí"
 
-Las de cada proyecto van en su carpeta proyecto-01, proyecto-02...
+Las de cada proyecto van en su propia carpeta (casa-nube, tren-navidad...),
+con los nombres 1, 2, 3... La 1 es la portada del proyecto.

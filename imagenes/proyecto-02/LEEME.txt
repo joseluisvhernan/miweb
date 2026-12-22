@@ -1,3 +1,0 @@
-Imágenes del proyecto 02.
-Nómbralas 1.jpg (portada), 2.jpg, 3.jpg... sin saltar números.
-También sirven .png y .webp.
