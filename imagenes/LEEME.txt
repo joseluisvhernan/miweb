@@ -1,0 +1,5 @@
+Aquí van dos imágenes sueltas:
+  portada.jpg  -> imagen grande de la página de inicio
+  foto.jpg     -> tu foto, en la sección "Sobre mí"
+
+Las de cada proyecto van en su carpeta proyecto-01, proyecto-02...

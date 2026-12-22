@@ -2,7 +2,7 @@
 
 Todo se hace desde la web de GitHub. Para copiar un archivo, ábrelo y usa el botón **Copy raw file**. Cuando termines, borra esta carpeta.
 
-## 1. Arreglar `liga-justicia` (el portafolio enlaza a él)
+## 1. Arreglar `liga-justicia`
 
 `ciudades.md` tiene un conflicto de merge sin resolver.
 
@@ -11,11 +11,7 @@ Todo se hace desde la web de GitHub. Para copiar un archivo, ábrelo y usa el bo
 
 ## 2. Publicar el portafolio
 
-Revisa antes los textos de [`index.html`](../index.html) y los comentarios `PERSONALIZA`.
-
-- [ ] [Crear `index.html` en `joseluisvhernan.github.io`](https://github.com/joseluisvhernan/joseluisvhernan.github.io/new/main?filename=index.html) y pegar el contenido.
-- [ ] [Borrar `index.md`](https://github.com/joseluisvhernan/joseluisvhernan.github.io/delete/main/index.md), que es el texto de ejemplo de la plantilla.
-- [ ] Esperar un par de minutos y abrir https://joseluisvhernan.github.io
+Sigue la [guía del portafolio](../GUIA.md).
 
 ## 3. Crear el README de tu perfil
 
@@ -30,9 +26,9 @@ La etiqueta `<script>` está mal escrita y `app.js` nunca se carga.
 
 ## 5. Ajustar el perfil
 
-- [ ] En [Settings → Public profile](https://github.com/settings/profile), añade esta biografía: `Aprendiendo a programar. Busco prácticas o mi primer empleo en desarrollo.`
+- [ ] En [Settings → Public profile](https://github.com/settings/profile), añade esta biografía: `Diseño 3D en Fusion 360 para impresión 3D · Formación en arquitectura`
 - [ ] En el mismo formulario, pon `https://joseluisvhernan.github.io` como URL.
-- [ ] En tu perfil, **Customize your pins**: fija `joseluisvhernan.github.io` y `liga-justicia`. `avengers-curso` está en una organización; fíjalo si aparece en la lista.
+- [ ] En tu perfil, **Customize your pins**: fija `joseluisvhernan.github.io`.
 
 ## Opcional
 
