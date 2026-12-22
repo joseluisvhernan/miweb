@@ -35,7 +35,7 @@ Cada proyecto tiene su carpeta dentro de `imagenes/`. Los archivos se llaman `1.
 Abre `datos.js` con el Bloc de notas (o TextEdit):
 
 - revisa el título y la descripción de cada proyecto, y completa año, material y dimensiones;
-- añade tu contacto, al menos un correo: GitHub no tiene mensajes privados.
+- completa tu contacto: ya está tu WhatsApp; conviene añadir también un correo.
 
 Guarda y recarga. Si aparece un aviso de error, revisa las comillas y las comas cerca de la línea indicada.
 

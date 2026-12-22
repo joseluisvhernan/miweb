@@ -30,7 +30,7 @@ window.PORTAFOLIO = {
   // Solo se muestra lo que rellenes. Todo lo que pongas será público.
   contacto: {
     correo: "",        // ej. "nombre@correo.com"
-    whatsapp: "",      // número con código de país, solo cifras
+    whatsapp: "+53 59302674", // con código de país
     linkedin: "",      // enlace completo: "https://..."
     instagram: "",
     behance: "",

@@ -139,7 +139,7 @@
   const sinProtocolo = (url) => String(url || "").replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
   const canales = [
     ["Correo", contacto.correo && `mailto:${contacto.correo}`, contacto.correo],
-    ["WhatsApp", cifras && `https://wa.me/${cifras}`, cifras && `+${cifras}`],
+    ["WhatsApp", cifras && `https://wa.me/${cifras}`, cifras && `+${String(contacto.whatsapp).trim().replace(/^\+/, "")}`],
     ["LinkedIn", contacto.linkedin],
     ["Instagram", contacto.instagram],
     ["Behance", contacto.behance],
