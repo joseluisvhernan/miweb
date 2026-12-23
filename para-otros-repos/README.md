@@ -11,7 +11,7 @@ Todo se hace desde la web de GitHub. Para copiar un archivo, ábrelo y usa el bo
 
 ## 2. Publicar el portafolio
 
-Ya está publicado en https://joseluisvhernan.github.io/miweb/ (ver la [guía del portafolio](../GUIA.md)).
+Se publica en https://joseluisvhernan.github.io/miweb/: sigue la [guía del portafolio](../GUIA.md).
 
 ## 3. Crear el README de tu perfil
 

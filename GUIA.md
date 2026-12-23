@@ -54,11 +54,16 @@ Guarda y recarga. Si aparece un aviso de error, revisa las comillas y las comas 
 
 Si al añadir algo no aparece, cambia `mostrarGuias: false` por `true`: la página mostrará qué imagen falta. Vuelve a `false` antes de publicar.
 
-## 4. Tu página publicada
+## 4. Publica tu página
 
-Está en **https://joseluisvhernan.github.io/miweb/**
+**Se activa una sola vez:**
 
-GitHub Pages la publica desde la rama `arena/8684685f-miweb` de este repositorio: **no borres esa rama**, o la página dejará de verse.
+1. Abre [Settings → Pages](https://github.com/joseluisvhernan/miweb/settings/pages) con tu sesión de GitHub iniciada.
+2. En **Source**, elige **Deploy from a branch**.
+3. En **Branch**, elige `arena/8684685f-miweb` y la carpeta `/ (root)`, y pulsa **Save**.
+4. Espera unos minutos y abre **https://joseluisvhernan.github.io/miweb/**
+
+La página se publica desde esa rama: **no la borres**, o dejará de verse.
 
 Para actualizarla, guarda los cambios en esa rama desde la web de GitHub:
 
