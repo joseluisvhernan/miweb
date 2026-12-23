@@ -3,24 +3,32 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Jose Luis Valdes · Arquitectura y diseño 3D</title>
-  <meta name="description" content="Portafolio de Jose Luis Valdes: arquitectura y modelado 3D en Fusion 360 para impresión 3D.">
+  <meta name="theme-color" content="#140506">
+  <title>José Luis Valdés Hernández · Arquitecto y diseñador 3D</title>
+  <meta name="description" content="José Luis Valdés Hernández, arquitecto y diseñador 3D. Modelado 3D CAD: piezas personalizadas, piezas mecánicas, planos y maquetas.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Jose Luis Valdes · Arquitectura y diseño 3D">
-  <meta property="og:description" content="Arquitectura y modelado 3D en Fusion 360 para impresión 3D.">
+  <meta property="og:title" content="¿Necesitas una pieza personalizada? · José Luis Valdés">
+  <meta property="og:description" content="Servicio de modelado 3D CAD. Arquitecto y diseñador 3D.">
   <meta property="og:url" content="https://joseluisvhernan.github.io/">
-  <meta property="og:image" content="https://joseluisvhernan.github.io/imagenes/portada.jpg">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23161513'/%3E%3Cpath d='M16 6 26 11.5v9L16 26 6 20.500v-9z M6 11.5 16 17l10-5.500 M16 17v9' fill='none' stroke='%23ff8a4c' stroke-width='1.800' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <meta property="og:image" content="https://joseluisvhernan.github.io/imagenes/compartir.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23140506' stroke='%23ff2b36' stroke-width='3'/%3E%3Cpath d='M16 8.5 22.500 12v8L16 23.500 9.500 20v-8z M9.500 12 16 15.500l6.500-3.500 M16 15.500v8' fill='none' stroke='%23fff' stroke-width='1.600' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preload" href="fuentes/archivo-latin-wdth-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fuentes/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
+  <svg hidden xmlns="http://www.w3.org/2000/svg">
+    <!-- Icono de WhatsApp: Simple Icons (CC0). -->
+    <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
+  </svg>
+
   <a class="saltar" href="#proyectos">Saltar a los proyectos</a>
 
   <header class="barra">
-    <a class="marca" href="#inicio" data-campo="nombre">Jose Luis Valdes</a>
+    <a class="marca" href="#inicio" data-campo="nombreCorto">José Luis Valdés</a>
     <nav aria-label="Principal">
       <a href="#proyectos">Proyectos</a>
+      <a href="#servicios">Servicios</a>
       <a href="#sobre-mi">Sobre mí</a>
       <a href="#contacto">Contacto</a>
     </nav>
@@ -31,31 +39,41 @@
     <noscript><p class="aviso-error">Activa JavaScript para ver el portafolio.</p></noscript>
 
     <section class="portada" aria-labelledby="titular">
-      <div>
-        <p class="rotulo" data-campo="profesion"></p>
+      <p class="identidad">
+        <strong data-campo="nombre">José Luis Valdés Hernández</strong>
+        <span class="etiqueta" data-campo="profesion"></span>
+      </p>
+      <div class="circulos" id="circulos"></div>
+      <div class="portada-texto">
         <h1 id="titular" data-campo="titular"></h1>
+        <p class="subtitulo" data-campo="subtitulo"></p>
         <p class="entrada" data-campo="presentacion"></p>
-        <p class="rotulo detalles" id="detalles" hidden></p>
+        <p class="etiqueta detalles" id="detalles" hidden></p>
         <div class="acciones">
-          <a class="boton principal" href="#proyectos">Ver proyectos</a>
-          <a class="boton" href="#contacto">Contacto</a>
+          <a class="whatsapp" data-whatsapp target="_blank" rel="noopener" hidden>
+            <span class="whatsapp-icono"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></span>
+            <span class="whatsapp-texto"><span class="solo-lector">Escríbeme por WhatsApp: </span><span data-numero></span></span>
+          </a>
+          <a class="boton" href="#proyectos">Ver proyectos</a>
         </div>
       </div>
-      <figure class="portada-visual" id="visual-portada"></figure>
     </section>
 
     <section class="seccion" id="proyectos" aria-labelledby="titulo-proyectos">
       <div class="cabecera">
-        <h2 id="titulo-proyectos">Proyectos</h2>
+        <div>
+          <h2 id="titulo-proyectos">Proyectos</h2>
+          <p class="bajada">Toca un diseño para ver su explicación, todas sus imágenes y sus piezas.</p>
+        </div>
         <div class="filtros" id="filtros" role="group" aria-label="Filtrar proyectos"></div>
       </div>
       <ul class="rejilla" id="rejilla"></ul>
       <p class="vacio" id="vacio" hidden>Muy pronto publicaré aquí mis proyectos.</p>
     </section>
 
-    <section class="seccion" aria-labelledby="titulo-especialidades">
-      <h2 id="titulo-especialidades">Especialidades</h2>
-      <ul class="especialidades" id="especialidades"></ul>
+    <section class="seccion oscura" id="servicios" aria-labelledby="titulo-servicios">
+      <h2 id="titulo-servicios">Servicios</h2>
+      <ul class="servicios" id="lista-servicios"></ul>
     </section>
 
     <section class="seccion" aria-labelledby="titulo-proceso">
@@ -63,13 +81,13 @@
       <ol class="proceso" id="proceso"></ol>
     </section>
 
-    <section class="seccion" id="sobre-mi" aria-labelledby="titulo-sobre">
+    <section class="seccion oscura" id="sobre-mi" aria-labelledby="titulo-sobre">
       <h2 id="titulo-sobre">Sobre mí</h2>
-      <div class="sobre" id="sobre">
-        <figure class="marco foto" id="foto"></figure>
+      <div class="sobre sin-foto" id="sobre">
+        <figure class="foto" id="foto" hidden></figure>
         <div>
           <div class="sobre-texto" id="sobre-texto"></div>
-          <p class="rotulo">Herramientas</p>
+          <p class="etiqueta">Herramientas</p>
           <ul class="herramientas" id="herramientas"></ul>
         </div>
       </div>
@@ -77,25 +95,35 @@
   </main>
 
   <footer class="contacto" id="contacto">
-    <h2>Hablemos</h2>
+    <h2>Hablemos de tu idea</h2>
+    <p class="contacto-bajada" data-campo="subtitulo"></p>
+    <a class="whatsapp grande" data-whatsapp target="_blank" rel="noopener" hidden>
+      <span class="whatsapp-icono"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></span>
+      <span class="whatsapp-texto"><span class="solo-lector">Escríbeme por WhatsApp: </span><span data-numero></span></span>
+    </a>
     <ul class="canales" id="canales"></ul>
     <p class="nota-contacto" id="nota-contacto" hidden>Añade tu correo o tu LinkedIn en <code>datos.js</code> para que puedan escribirte.</p>
-    <p class="firma">© <span id="anio"></span> <span data-campo="nombre">Jose Luis Valdes</span></p>
+    <p class="firma">© <span id="anio"></span> <span data-campo="nombre">José Luis Valdés Hernández</span></p>
   </footer>
+
+  <a class="flotante oculto" id="flotante" data-whatsapp target="_blank" rel="noopener" aria-label="Escríbeme por WhatsApp" hidden>
+    <svg aria-hidden="true"><use href="#i-whatsapp"/></svg>
+  </a>
 
   <dialog class="visor" id="visor" aria-labelledby="visor-titulo">
     <div class="visor-barra">
-      <p class="rotulo" id="visor-categoria"></p>
+      <p class="etiqueta" id="visor-categoria"></p>
       <button type="button" class="cerrar" id="cerrar">Cerrar <span aria-hidden="true">✕</span></button>
     </div>
-    <div class="visor-cuerpo">
+    <div class="visor-contenido">
+      <h2 id="visor-titulo" tabindex="-1"></h2>
       <div class="visor-galeria">
         <div class="visor-imagen" id="visor-imagen"></div>
         <div class="visor-controles" id="visor-controles" hidden>
           <button type="button" id="anterior" aria-label="Imagen anterior">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
           </button>
-          <p class="rotulo" id="contador" aria-live="polite"></p>
+          <p id="contador" aria-live="polite"></p>
           <button type="button" id="siguiente" aria-label="Imagen siguiente">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
           </button>
@@ -103,10 +131,21 @@
         <div class="miniaturas" id="miniaturas"></div>
       </div>
       <div class="visor-info">
-        <h2 id="visor-titulo"></h2>
-        <p id="visor-descripcion"></p>
+        <h3 class="etiqueta">El diseño</h3>
+        <div id="visor-descripcion"></div>
         <dl id="visor-ficha"></dl>
+        <a class="boton principal" id="visor-consultar" target="_blank" rel="noopener" hidden>
+          <svg aria-hidden="true"><use href="#i-whatsapp"/></svg> Consultar sobre este diseño
+        </a>
       </div>
+      <section class="visor-piezas" id="visor-piezas" aria-labelledby="titulo-piezas" hidden>
+        <h3 id="titulo-piezas">Piezas y detalles</h3>
+        <ul class="piezas" id="piezas"></ul>
+      </section>
+      <nav class="visor-otros" id="visor-otros" aria-label="Otros diseños">
+        <button type="button" id="proyecto-anterior"><span class="etiqueta">← Anterior</span><strong></strong></button>
+        <button type="button" id="proyecto-siguiente"><span class="etiqueta">Siguiente →</span><strong></strong></button>
+      </nav>
     </div>
   </dialog>
 

@@ -1,6 +1,10 @@
-Aquí van dos imágenes sueltas:
-  portada.jpg  -> imagen grande de la página de inicio
-  foto.jpg     -> tu foto, en la sección "Sobre mí"
+Cada proyecto va en su propia carpeta (casa-nube, tren-navidad...):
 
-Las de cada proyecto van en su propia carpeta (casa-nube, tren-navidad...),
-con los nombres 1, 2, 3... La 1 es la portada del proyecto.
+  1.jpg, 2.jpg, 3.jpg...  imágenes del diseño. La 1 es la portada.
+  piezas/                 imágenes de "Piezas y detalles" (se anotan en datos.js).
+  circulo.jpg             opcional, cuadrada, para los círculos de la portada.
+
+Imágenes sueltas en esta carpeta:
+
+  foto.jpg       tu foto, en la sección "Sobre mí".
+  compartir.jpg  vista previa al enviar el enlace por WhatsApp o redes.

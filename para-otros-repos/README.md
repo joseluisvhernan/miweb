@@ -26,7 +26,7 @@ La etiqueta `<script>` está mal escrita y `app.js` nunca se carga.
 
 ## 5. Ajustar el perfil
 
-- [ ] En [Settings → Public profile](https://github.com/settings/profile), añade esta biografía: `Diseño 3D en Fusion 360 para impresión 3D · Formación en arquitectura`
+- [ ] En [Settings → Public profile](https://github.com/settings/profile), añade esta biografía: `Arquitecto y diseñador 3D · Modelado 3D CAD e impresión 3D`
 - [ ] En el mismo formulario, pon `https://joseluisvhernan.github.io` como URL.
 - [ ] En tu perfil, **Customize your pins**: fija `joseluisvhernan.github.io`.
 

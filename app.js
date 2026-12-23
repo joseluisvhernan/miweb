@@ -79,10 +79,17 @@
     return encontradas;
   }
 
+  // Imagen de una pieza: admite "cama.jpg" o solo "cama".
+  function imagenDePieza(p, pieza) {
+    const nombre = String(pieza.imagen || "");
+    const base = `${carpeta(p)}/piezas/`;
+    return /\.\w{3,4}$/.test(nombre) ? existe(base + encodeURIComponent(nombre)) : buscar(base + encodeURIComponent(nombre));
+  }
+
   function hueco(ruta) {
     const caja = crear("div", { class: "hueco" });
     caja.innerHTML =
-      '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5 41 14.500v19L24 43 7 33.500v-19z"/><path fill="none" d="M7 14.500 24 24l17-9.500M24 24v19"/></svg>';
+      '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5 41 14.500v19L24 43 7 33.500v-19z M7 14.500 24 24l17-9.500 M24 24v19"/></svg>';
     if (guias) caja.append(crear("code", { texto: ruta }));
     return caja;
   }
@@ -90,7 +97,7 @@
   /* ---------- Textos ---------- */
 
   for (const nodo of document.querySelectorAll("[data-campo]")) {
-    const valor = datos[nodo.dataset.campo];
+    const valor = datos[nodo.dataset.campo] || (nodo.dataset.campo === "nombreCorto" ? datos.nombre : "");
     nodo.textContent = valor || "";
     nodo.hidden = !valor;
   }
@@ -101,30 +108,71 @@
   $("detalles").textContent = detalles;
   $("detalles").hidden = !detalles;
 
-  function lista(destino, elementos) {
+  /* ---------- WhatsApp ---------- */
+
+  const contacto = datos.contacto || {};
+  const cifras = String(contacto.whatsapp || "").replace(/\D/g, "");
+  const numero = cifras && `+${String(contacto.whatsapp).trim().replace(/^\+/, "")}`;
+  const enlaceWhatsApp = (mensaje) => `https://wa.me/${cifras}?text=${encodeURIComponent(mensaje)}`;
+
+  for (const enlace of document.querySelectorAll("[data-whatsapp]")) {
+    enlace.hidden = !cifras;
+    if (!cifras) continue;
+    enlace.href = enlaceWhatsApp("Hola, vi tu portafolio y quiero consultarte.");
+    const texto = enlace.querySelector("[data-numero]");
+    if (texto) texto.textContent = numero;
+  }
+
+  // El botón flotante se esconde en la portada y en el contacto, que ya tienen el suyo.
+  if ("IntersectionObserver" in window) {
+    const aLaVista = new Set();
+    const observador = new IntersectionObserver((cambios) => {
+      for (const c of cambios) c.isIntersecting ? aLaVista.add(c.target) : aLaVista.delete(c.target);
+      $("flotante").classList.toggle("oculto", aLaVista.size > 0);
+    });
+    observador.observe(document.querySelector(".portada"));
+    observador.observe($("contacto"));
+  }
+
+  /* ---------- Servicios, proceso y sobre mí ---------- */
+
+  const ICONOS = {
+    pieza: "M12 3 20 7.500v9L12 21 4 16.500v-9z M4 7.500 12 12l8-4.500 M12 12v9",
+    mecanica:
+      "M12 8.500a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7z M10.300 2.500h3.400l.5 2.600 1.700.7 2.200-1.500 2.400 2.400-1.500 2.200.7 1.700 2.600.5v3.400l-2.600.5-.7 1.700 1.500 2.200-2.400 2.400-2.200-1.500-1.700.7-.5 2.600h-3.400l-.5-2.600-1.700-.7-2.200 1.500-2.400-2.400 1.500-2.200-.7-1.700-2.600-.5v-3.400l2.600-.5.7-1.700-1.500-2.200 2.400-2.400 2.200 1.500 1.700-.7z",
+    planos: "M3 3h18v18H3z M3 13h7 M10 3v6 M10 13v8 M15 13h6 M15 13v4",
+    maqueta: "M2 21h20 M4 21V8l7-4v17 M11 9h9v12 M7 10.500v1 M7 14.500v1 M14 12.500h3 M14 16.500h3",
+  };
+
+  function icono(nombre) {
+    const SVG = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(SVG, "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("aria-hidden", "true");
+    const trazo = document.createElementNS(SVG, "path");
+    trazo.setAttribute("d", ICONOS[nombre] || ICONOS.pieza);
+    svg.append(trazo);
+    return svg;
+  }
+
+  function lista(destino, elementos, antes) {
     for (const e of elementos || []) {
-      $(destino).append(crear("li", {}, crear("h3", { texto: e.titulo }), crear("p", { texto: e.texto })));
+      $(destino).append(crear("li", {}, antes && antes(e), crear("h3", { texto: e.titulo }), crear("p", { texto: e.texto })));
     }
     $(destino).closest("section").hidden = !(elementos || []).length;
   }
-  lista("especialidades", datos.especialidades);
+  lista("lista-servicios", datos.servicios, (s) => icono(s.icono));
   lista("proceso", datos.proceso);
 
   for (const parrafo of datos.sobreMi || []) $("sobre-texto").append(crear("p", { texto: parrafo }));
   for (const nombre of datos.herramientas || []) $("herramientas").append(crear("li", { texto: nombre }));
 
-  /* ---------- Portada y foto ---------- */
-
-  const visual = $("visual-portada");
-  visual.append(dibujo());
-  buscar("imagenes/portada").then((url) => {
-    if (url) visual.replaceChildren(crear("img", { src: url, alt: `Trabajo destacado de ${datos.nombre}` }));
-  });
-
   const foto = $("foto");
-  foto.append(hueco("imagenes/foto.jpg"));
-  foto.hidden = !guias;
-  $("sobre").classList.toggle("sin-foto", !guias);
+  if (guias) {
+    foto.append(hueco("imagenes/foto.jpg"));
+    foto.hidden = false;
+    $("sobre").classList.remove("sin-foto");
+  }
   buscar("imagenes/foto").then((url) => {
     if (!url) return;
     foto.replaceChildren(crear("img", { src: url, alt: datos.nombre }));
@@ -134,12 +182,9 @@
 
   /* ---------- Contacto ---------- */
 
-  const contacto = datos.contacto || {};
-  const cifras = String(contacto.whatsapp || "").replace(/\D/g, "");
   const sinProtocolo = (url) => String(url || "").replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
   const canales = [
     ["Correo", contacto.correo && `mailto:${contacto.correo}`, contacto.correo],
-    ["WhatsApp", cifras && `https://wa.me/${cifras}`, cifras && `+${String(contacto.whatsapp).trim().replace(/^\+/, "")}`],
     ["LinkedIn", contacto.linkedin],
     ["Instagram", contacto.instagram],
     ["Behance", contacto.behance],
@@ -155,11 +200,11 @@
 
   /* ---------- Proyectos ---------- */
 
+  const nombreDe = (p) => p.titulo || "Proyecto";
+
   const tarjetas = proyectos.map((p) => {
     const marco = crear("div", { class: "marco" }, hueco(`imagenes/${p.id}/1.jpg`));
-    const titulo = p.titulo || "Nombre del proyecto";
-    const abrirBoton = crear("button", { type: "button", "aria-haspopup": "dialog", texto: titulo });
-    const numero = crear("span", { class: "numero", "aria-hidden": "true" });
+    const boton = crear("button", { type: "button", "aria-haspopup": "dialog", texto: nombreDe(p) });
     const nodo = crear(
       "li",
       { class: "proyecto" },
@@ -167,29 +212,44 @@
       crear(
         "div",
         { class: "pie" },
-        numero,
-        crear("h3", {}, abrirBoton),
-        crear("p", { class: "rotulo", texto: [p.categoria, p.año].filter(Boolean).join(" · ") })
+        crear("h3", {}, boton),
+        crear("p", { class: "categoria", texto: [p.categoria, p.año].filter(Boolean).join(" · ") }),
+        crear("span", { class: "ver", "aria-hidden": "true", texto: "Ver diseño →" })
       )
     );
-    const tarjeta = { proyecto: p, nodo, numero, boton: abrirBoton, conImagen: false };
-    abrirBoton.addEventListener("click", () => abrir(p));
+    const tarjeta = { proyecto: p, nodo, conImagen: false };
+    boton.addEventListener("click", () => abrir(p));
     $("rejilla").append(nodo);
     return tarjeta;
   });
+
+  // Última casilla de la rejilla: invitación a escribir.
+  if (cifras) {
+    $("rejilla").append(
+      crear(
+        "li",
+        { class: "llamada" },
+        crear("p", { texto: "¿Tienes una idea o necesitas una pieza?" }),
+        crear("a", {
+          class: "boton principal",
+          href: enlaceWhatsApp("Hola, vi tu portafolio y quiero consultarte por una pieza."),
+          target: "_blank",
+          rel: "noopener",
+          texto: "Escríbeme",
+        })
+      )
+    );
+  }
 
   let filtro = "Todos";
   let clavesFiltro = "";
   let pendientes = tarjetas.length;
 
-  function actualizar() {
-    const disponibles = tarjetas.filter((t) => guias || t.conImagen);
-    disponibles.forEach((t, i) => {
-      t.numero.textContent = String(i + 1).padStart(2, "0");
-      if (!guias && !t.proyecto.titulo) t.boton.textContent = `Proyecto ${t.numero.textContent}`;
-    });
+  const disponibles = () => tarjetas.filter((t) => guias || t.conImagen);
 
-    const categorias = [...new Set(disponibles.map((t) => t.proyecto.categoria).filter(Boolean))];
+  function actualizar() {
+    const conContenido = disponibles();
+    const categorias = [...new Set(conContenido.map((t) => t.proyecto.categoria).filter(Boolean))];
     if (filtro !== "Todos" && !categorias.includes(filtro)) filtro = "Todos";
 
     if (categorias.join("|") !== clavesFiltro) {
@@ -208,10 +268,12 @@
     }
     for (const boton of $("filtros").children) boton.setAttribute("aria-pressed", String(boton.textContent === filtro));
 
+    const visibles = conContenido.filter((t) => filtro === "Todos" || t.proyecto.categoria === filtro);
     for (const t of tarjetas) {
-      t.nodo.hidden = !disponibles.includes(t) || (filtro !== "Todos" && t.proyecto.categoria !== filtro);
+      t.nodo.hidden = !visibles.includes(t);
+      t.nodo.classList.toggle("destacado", filtro === "Todos" && visibles.length > 3 && t === visibles[0]);
     }
-    $("vacio").hidden = disponibles.length > 0 || pendientes > 0;
+    $("vacio").hidden = conContenido.length > 0 || pendientes > 0;
   }
 
   actualizar();
@@ -221,11 +283,26 @@
       pendientes -= 1;
       if (url) {
         t.conImagen = true;
-        const alt = t.proyecto.titulo || `Proyecto de ${t.proyecto.categoria}`;
-        t.nodo.querySelector(".marco").replaceChildren(crear("img", { src: url, alt, loading: "lazy" }));
+        t.nodo.querySelector(".marco").replaceChildren(crear("img", { src: url, alt: nombreDe(t.proyecto), loading: "lazy" }));
       }
       actualizar();
+      if (actual) ponerOtros(actual);
     });
+  }
+
+  /* ---------- Círculos de la portada ---------- */
+
+  for (const id of datos.portada || []) {
+    const p = proyectos.find((x) => x.id === id);
+    if (!p) continue;
+    const boton = crear("button", { type: "button", "aria-haspopup": "dialog", "aria-label": `Ver el diseño ${nombreDe(p)}` });
+    const circulo = crear("div", { class: "circulo" }, boton, crear("span", { "aria-hidden": "true", texto: nombreDe(p) }));
+    boton.addEventListener("click", () => abrir(p));
+    $("circulos").append(circulo);
+    // Usa "circulo.jpg" (recorte cuadrado) y, si no existe, la portada del proyecto.
+    existe(`${carpeta(p)}/circulo.jpg`)
+      .then((url) => url || portadaDe(p))
+      .then((url) => (url ? boton.append(crear("img", { src: url, alt: "" })) : circulo.remove()));
   }
 
   /* ---------- Visor de proyecto ---------- */
@@ -236,31 +313,73 @@
   let indice = 0;
 
   const porHash = (hash) => proyectos.find((p) => `#${encodeURIComponent(p.id)}` === hash);
-  const nombreDe = (p) => tarjetas.find((t) => t.proyecto === p).boton.textContent;
 
-  async function abrir(p, { anotarEnHistorial = true } = {}) {
+  function vecino(p, paso) {
+    const lista = disponibles().map((t) => t.proyecto);
+    const i = lista.indexOf(p);
+    if (i === -1 || lista.length < 2) return null;
+    return lista[(i + paso + lista.length) % lista.length];
+  }
+
+  function ponerOtros(p) {
+    for (const [id, paso] of [["proyecto-anterior", -1], ["proyecto-siguiente", 1]]) {
+      const otro = vecino(p, paso);
+      $(id).hidden = !otro;
+      if (otro) $(id).querySelector("strong").textContent = nombreDe(otro);
+    }
+  }
+
+  async function ponerPiezas(p) {
+    const piezas = p.piezas || [];
+    $("piezas").replaceChildren();
+    $("visor-piezas").hidden = true;
+    const imagenes = await Promise.all(piezas.map((pieza) => imagenDePieza(p, pieza)));
+    if (actual !== p) return;
+    piezas.forEach((pieza, i) => {
+      if (!imagenes[i] && !guias) return;
+      const imagen = imagenes[i]
+        ? crear("img", { src: imagenes[i], alt: pieza.nombre })
+        : hueco(`imagenes/${p.id}/piezas/${pieza.imagen}`);
+      $("piezas").append(
+        crear("li", {}, crear("div", { class: "pieza-imagen" }, imagen), crear("h4", { texto: pieza.nombre }), crear("p", { texto: pieza.texto }))
+      );
+    });
+    $("visor-piezas").hidden = !$("piezas").children.length;
+  }
+
+  async function abrir(p, { historial = "nuevo" } = {}) {
     actual = p;
     fotos = [];
 
     $("visor-categoria").textContent = [p.categoria, p.año].filter(Boolean).join(" · ");
     $("visor-titulo").textContent = nombreDe(p);
-    const descripcion = p.descripcion || (guias ? `Escribe la descripción en datos.js, en el proyecto "${p.id}".` : "");
-    $("visor-descripcion").textContent = descripcion;
-    $("visor-descripcion").hidden = !descripcion;
+
+    const parrafos = [].concat(p.descripcion || []).filter(Boolean);
+    if (!parrafos.length && guias) parrafos.push(`Escribe la descripción en datos.js, en el proyecto "${p.id}".`);
+    $("visor-descripcion").replaceChildren(...parrafos.map((texto) => crear("p", { texto })));
 
     const ficha = Object.entries(p.ficha || {}).filter(([, valor]) => valor);
     $("visor-ficha").replaceChildren(
-      ...ficha.flatMap(([clave, valor]) => [crear("dt", { class: "rotulo", texto: clave }), crear("dd", { texto: valor })])
+      ...ficha.flatMap(([clave, valor]) => [crear("dt", { texto: clave }), crear("dd", { texto: valor })])
     );
     $("visor-ficha").hidden = !ficha.length;
+
+    const consultar = $("visor-consultar");
+    consultar.hidden = !cifras;
+    if (cifras) consultar.href = enlaceWhatsApp(`Hola, vi tu diseño "${nombreDe(p)}" en tu portafolio y quiero consultarte.`);
 
     $("visor-imagen").replaceChildren();
     $("miniaturas").replaceChildren();
     $("visor-controles").hidden = true;
+    ponerOtros(p);
+    ponerPiezas(p);
 
     if (!visor.open) visor.showModal();
     visor.scrollTop = 0;
-    if (anotarEnHistorial) history.pushState({ proyecto: p.id }, "", `#${encodeURIComponent(p.id)}`);
+    $("visor-titulo").focus({ preventScroll: true });
+    const ancla = `#${encodeURIComponent(p.id)}`;
+    if (historial === "nuevo") history.pushState({ proyecto: p.id }, "", ancla);
+    else if (historial === "cambiar") history.replaceState(history.state && { proyecto: p.id }, "", ancla);
 
     const encontradas = await galeriaDe(p);
     if (actual !== p) return;
@@ -292,6 +411,8 @@
   $("cerrar").addEventListener("click", () => visor.close());
   $("anterior").addEventListener("click", () => mostrar(indice - 1));
   $("siguiente").addEventListener("click", () => mostrar(indice + 1));
+  $("proyecto-anterior").addEventListener("click", () => abrir(vecino(actual, -1), { historial: "cambiar" }));
+  $("proyecto-siguiente").addEventListener("click", () => abrir(vecino(actual, 1), { historial: "cambiar" }));
 
   visor.addEventListener("keydown", (e) => {
     if (e.key === "ArrowLeft") mostrar(indice - 1);
@@ -315,142 +436,8 @@
   });
   window.addEventListener("popstate", () => {
     const p = porHash(location.hash);
-    if (p) abrir(p, { anotarEnHistorial: false });
+    if (p) abrir(p, { historial: "ninguno" });
     else if (visor.open) visor.close();
   });
-  if (porHash(location.hash)) abrir(porHash(location.hash), { anotarEnHistorial: false });
-
-  /* ---------- Dibujo de la portada: una casa a medio imprimir ---------- */
-
-  function dibujo() {
-    const SVG = "http://www.w3.org/2000/svg";
-    const COS = Math.cos(Math.PI / 6);
-    // Medidas de la casa: ancho, fondo, alto del muro, alto del tejado, grosor y altura ya impresa.
-    const W = 12, F = 8, H = 6, T = 3.5, G = 0.5, Z = 4;
-    const P = (x, y, z) => [(x - y) * COS, (x + y) * 0.5 - z];
-
-    const svg = document.createElementNS(SVG, "svg");
-    svg.setAttribute("class", "dibujo");
-    svg.setAttribute("role", "img");
-    svg.setAttribute("aria-label", "Dibujo técnico de una casa a medio imprimir en 3D, con sus cotas");
-
-    const poner = (etiqueta, atributos) => {
-      const nodo = document.createElementNS(SVG, etiqueta);
-      for (const [k, v] of Object.entries(atributos)) nodo.setAttribute(k, v);
-      svg.append(nodo);
-      return nodo;
-    };
-    const trazo = (puntos, clase, cerrado = false, extra = {}) =>
-      poner("path", {
-        d: "M" + puntos.map((p) => P(...p).map((n) => n.toFixed(3)).join(" ")).join("L") + (cerrado ? "Z" : ""),
-        class: clase,
-        fill: "none",
-        ...extra,
-      });
-    const texto = (x, y, contenido, giro = 0, ancla = "middle") => {
-      poner("text", { x, y, "text-anchor": ancla, transform: `rotate(${giro} ${x} ${y})` }).textContent = contenido;
-    };
-
-    // Base de la impresora.
-    for (let x = -3; x <= W + 3; x += 1.5) trazo([[x, -3, 0], [x, F + 3, 0]], "cama");
-    for (let y = -3; y <= F + 3; y += 1.4) trazo([[-3, y, 0], [W + 3, y, 0]], "cama");
-
-    // Caras visibles (tapan la rejilla de detrás).
-    trazo([[0, 0, Z], [W, 0, Z], [W, F, Z], [0, F, Z]], "cara", true);
-    trazo([[0, F, 0], [W, F, 0], [W, F, Z], [0, F, Z]], "cara", true);
-    trazo([[W, 0, 0], [W, F, 0], [W, F, Z], [W, 0, Z]], "cara", true);
-
-    // Huecos: [desde, hasta, altura inferior, altura superior].
-    const frente = [[2, 4, 0, 3.4], [6, 10, 1.8, 4.6]];
-    const lado = [[2.4, 5.6, 2.2, 4.8]];
-    const tramos = (largo, huecos, z) => {
-      const partes = [];
-      let desde = 0;
-      for (const [a, b, abajo, arriba] of huecos) {
-        if (z > abajo && z < arriba) {
-          partes.push([desde, a]);
-          desde = b;
-        }
-      }
-      partes.push([desde, largo]);
-      return partes;
-    };
-
-    // Capas ya impresas.
-    for (let n = 1, z = 0.25; z < Z; n++, z += 0.25) {
-      const espera = { style: `--espera:${n * 70}ms` };
-      for (const [a, b] of tramos(W, frente, z)) trazo([[a, F, z], [b, F, z]], "capa", false, espera);
-      for (const [a, b] of tramos(F, lado, z)) trazo([[W, a, z], [W, b, z]], "capa", false, espera);
-    }
-
-    // Aristas y ventanas: continuas si ya están impresas, discontinuas si no.
-    trazo([[0, F, Z], [0, F, 0], [W, F, 0], [W, 0, 0], [W, 0, Z]], "arista");
-    trazo([[W, F, 0], [W, F, Z]], "arista");
-    const ventana = (punto, [a, b, abajo, arriba]) => {
-      const alto = Math.min(arriba, Z);
-      trazo([punto(a, alto), punto(a, abajo), punto(b, abajo), punto(b, alto)], "arista");
-      if (arriba > Z) trazo([punto(a, Z), punto(a, arriba), punto(b, arriba), punto(b, Z)], "fantasma");
-      else trazo([punto(a, arriba), punto(b, arriba)], "arista");
-    };
-    frente.forEach((h) => ventana((u, z) => [u, F, z], h));
-    lado.forEach((h) => ventana((u, z) => [W, u, z], h));
-
-    // Sección de la capa que se está imprimiendo.
-    const pieza = (x1, x2, y1, y2) => trazo([[x1, y1, Z], [x2, y1, Z], [x2, y2, Z], [x1, y2, Z]], "actual al-final", true);
-    pieza(0, W, 0, G);
-    pieza(0, G, G, F - G);
-    pieza(W - G, W, G, lado[0][0]);
-    pieza(W - G, W, lado[0][1], F);
-    pieza(0, frente[1][0], F - G, F);
-    pieza(frente[1][1], W - G, F - G, F);
-
-    // Parte pendiente: muros y tejado.
-    for (const [x, y] of [[0, 0], [0, F], [W, 0], [W, F]]) trazo([[x, y, Z], [x, y, H]], "fantasma");
-    trazo([[0, 0, H], [W, 0, H], [W, F, H], [0, F, H]], "fantasma", true);
-    trazo([[0, 0, H], [0, F / 2, H + T], [0, F, H]], "fantasma");
-    trazo([[W, 0, H], [W, F / 2, H + T], [W, F, H]], "fantasma");
-    trazo([[0, F / 2, H + T], [W, F / 2, H + T]], "fantasma");
-
-    // Filamento recién depositado y boquilla.
-    trazo([[0.3, F - G / 2, Z], [3.4, F - G / 2, Z]], "filamento al-final");
-    const [bx, by] = P(3.4, F - G / 2, Z);
-    poner("path", { class: "filamento al-final", d: `M${bx} ${by - 1.9}C${bx} ${by - 4} ${bx - 2.6} ${by - 3.4} ${bx - 3.4} ${by - 5.2}` });
-    poner("path", {
-      class: "boquilla al-final",
-      d: `M${bx - 0.1} ${by - 0.1}h.2l.3 -.55h.2v-.3h-.2v-.15h.35v-.9h-1.5v.9h.35v.15h-.2v.3h.2z`,
-    });
-
-    // Cotas.
-    const marca = (p) => {
-      const [x, y] = P(...p);
-      poner("path", { class: "cota", d: `M${x - 0.2} ${y + 0.2}L${x + 0.2} ${y - 0.2}` });
-    };
-    const cota = (a, b, ext) => {
-      trazo([a, b], "cota");
-      marca(a);
-      marca(b);
-      ext.forEach((e) => trazo(e, "cota"));
-    };
-    cota([0, F + 1.8, 0], [W, F + 1.8, 0], [[[0, F + 0.3, 0], [0, F + 2.1, 0]], [[W, F + 0.3, 0], [W, F + 2.1, 0]]]);
-    cota([W + 1.8, 0, 0], [W + 1.8, F, 0], [[[W + 0.3, 0, 0], [W + 2.1, 0, 0]], [[W + 0.3, F, 0], [W + 2.1, F, 0]]]);
-    cota([0, F + 1.8, 0], [0, F + 1.8, H + T], [[[0, F / 2 + 0.3, H + T], [0, F + 2.1, H + T]]]);
-
-    const [ax, ay] = P(W / 2, F + 2.5, 0);
-    texto(ax, ay + 0.15, "120", 30);
-    const [cx, cy] = P(W + 2.5, F / 2, 0);
-    texto(cx, cy + 0.15, "80", -30);
-    const [hx, hy] = P(0, F + 1.8, (H + T) / 2);
-    texto(hx - 0.35, hy, "95", -90);
-
-    const derecha = P(W + 3, -3, 0)[0];
-    texto(derecha, -5.9, "CAPA 160 / 380", 0, "end");
-    texto(derecha, -4.9, "Z 40.00 mm", 0, "end");
-
-    // Encuadre calculado a partir de la escena.
-    const izquierda = P(-3, F + 3, 0)[0];
-    const arriba = P(0, F / 2, H + T)[1] - 0.8;
-    const abajo = P(W + 3, F + 3, 0)[1];
-    svg.setAttribute("viewBox", `${izquierda} ${arriba} ${derecha - izquierda + 0.2} ${abajo - arriba + 0.2}`);
-    return svg;
-  }
+  if (porHash(location.hash)) abrir(porHash(location.hash), { historial: "ninguno" });
 })();
