@@ -13,7 +13,6 @@ window.PORTAFOLIO = {
   nombre: "José Luis Valdés Hernández",
   nombreCorto: "José Luis Valdés", // barra superior
 
-  // Si ejerces en Quebec: "Arquitecto" solo pueden usarlo los miembros del OAQ.
   profesion: "Arquitecto · Diseñador 3D",
 
   titular: "¿Necesitas una pieza personalizada?",

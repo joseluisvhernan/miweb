@@ -54,14 +54,19 @@ Guarda y recarga. Si aparece un aviso de error, revisa las comillas y las comas 
 
 Si al añadir algo no aparece, cambia `mostrarGuias: false` por `true`: la página mostrará qué imagen falta. Vuelve a `false` antes de publicar.
 
-## 4. Publícalo
+## 4. Tu página publicada
 
-1. Abre [subir archivos en `joseluisvhernan.github.io`](https://github.com/joseluisvhernan/joseluisvhernan.github.io/upload/main).
-2. Arrastra `index.html`, `datos.js`, `app.js`, `estilos.css` y las carpetas `fuentes` e `imagenes`. Lo demás no hace falta. GitHub admite hasta 100 archivos por subida.
-3. Pulsa **Commit changes**.
-4. [Borra `index.md`](https://github.com/joseluisvhernan/joseluisvhernan.github.io/delete/main/index.md), el texto de ejemplo anterior.
-5. Espera unos minutos y abre https://joseluisvhernan.github.io
+Está en **https://joseluisvhernan.github.io/miweb/**
 
-Para actualizarlo, vuelve a subir los archivos que hayas cambiado.
+GitHub Pages la publica desde la rama `arena/8684685f-miweb` de este repositorio: **no borres esa rama**, o la página dejará de verse.
+
+Para actualizarla, guarda los cambios en esa rama desde la web de GitHub:
+
+- **Textos:** [edita `datos.js`](https://github.com/joseluisvhernan/miweb/edit/arena/8684685f-miweb/datos.js) y pulsa **Commit changes**.
+- **Imágenes:** [abre la carpeta `imagenes`](https://github.com/joseluisvhernan/miweb/tree/arena/8684685f-miweb/imagenes), entra en la del proyecto y usa **Add file → Upload files**.
+
+Los cambios tardan unos minutos en verse.
+
+Para dejar de publicarla: [Settings → Pages](https://github.com/joseluisvhernan/miweb/settings/pages) → **Unpublish site** (en el menú ⋯).
 
 `imagenes/compartir.jpg` es la vista previa que aparece al enviar el enlace por WhatsApp o redes.
